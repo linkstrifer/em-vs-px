@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>px vs em vs rem · accesibilidad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>px vs em vs rem</h1>
+    <div class="note">
+      <strong>Cómo probar:</strong> cambia el tamaño de fuente del navegador
+      (Chrome: <em>Configuración → Apariencia → Tamaño de fuente</em>; Firefox:
+      <em>Ajustes → Fuentes y colores</em>; o el tamaño de texto del sistema/a11y)
+      y recarga. Los tres componentes son idénticos; solo cambia la unidad.
+      Zoom del navegador (Ctrl +) escala todo, incluido px: no es lo mismo.
+    </div>
+    <div class="toggle">
+      <label>
+        <input type="checkbox" id="root-fixed">
+        <strong>Prueba extra:</strong> forzar <code>html { font-size: 16px }</code>.
+        Con esto activo, rem deja de respetar la fuente del usuario.
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <h2>Test 1 · Componente idéntico</h2>
+    <div class="grid">
+      <section class="column px">
+        <h3>px <span class="badge fixed">no escala</span></h3>
+        <article class="card">
+          <h4 class="card__title">Título</h4>
+          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
+          <button class="card__btn" type="button">Acción</button><br>
+          <span class="card__icon"></span>
+          <div class="card__box"></div>
+        </article>
+      </section>
+
+      <section class="column em">
+        <h3>em <span class="badge scales">escala</span></h3>
+        <article class="card">
+          <h4 class="card__title">Título</h4>
+          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
+          <button class="card__btn" type="button">Acción</button><br>
+          <span class="card__icon"></span>
+          <div class="card__box"></div>
+        </article>
+      </section>
+
+      <section class="column rem">
+        <h3>rem <span class="badge scales">escala</span></h3>
+        <article class="card">
+          <h4 class="card__title">Título</h4>
+          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
+          <button class="card__btn" type="button">Acción</button><br>
+          <span class="card__icon"></span>
+          <div class="card__box"></div>
+        </article>
+      </section>
+    </div>
+
+    <h2>Test 2 · Anidación (em se compone)</h2>
+    <p class="note">Misma lista de 4 niveles. En <code>em</code> cada nivel multiplica por 1.2;
+      en <code>rem</code> y <code>px</code> todos los niveles miden lo mismo.</p>
+    <div class="grid">
+      <section class="column">
+        <h3>px</h3>
+        <ul class="nest nest-px"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+      </section>
+      <section class="column">
+        <h3>em</h3>
+        <ul class="nest nest-em"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+      </section>
+      <section class="column">
+        <h3>rem</h3>
+        <ul class="nest nest-rem"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+      </section>
+    </div>
+
+    <h2>Test 3 · Media queries</h2>
+    <p class="note">Con fuente mayor, <code>em</code> y <code>rem</code> en media queries cruzan el
+      breakpoint en viewports más anchos (el layout se adapta al texto grande); <code>px</code> no.
+      Ajusta el ancho de la ventana para ver cuándo cada caja se vuelve negra.</p>
+    <div class="mq mq-px">px</div><br>
+    <div class="mq mq-em">em</div><br>
+    <div class="mq mq-rem">rem</div>
+
+    <h2>Test 4 · Reglas de medida</h2>
+    <p class="note">Ambas barras miden 160px / 10rem con fuente por defecto (16px).</p>
+    <div class="ruler-px"></div>
+    <div class="ruler"></div>
+
+    <h2>Qué debería pasar</h2>
+    <table>
+      <thead><tr><th>Unidad</th><th>Fuente del usuario 16→24px</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>px</td><td>No cambia</td><td>Ignora la preferencia de a11y (solo cambia con zoom).</td></tr>
+        <tr><td>em</td><td>Escala</td><td>Relativo al padre: se compone al anidar.</td></tr>
+        <tr><td>rem</td><td>Escala</td><td>Relativo a <code>html</code>: predecible. Si <code>html</code> usa px, deja de escalar.</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

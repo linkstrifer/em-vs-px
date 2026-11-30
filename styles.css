@@ -1,0 +1,116 @@
+/* Root: 100% respeta el tamaño de fuente que el usuario define en el navegador/a11y. */
+html { font-size: 100%; }
+
+/* Toggle sin JS: forzar html a 16px para ver cómo rompe rem. */
+html:has(#root-fixed:checked) { font-size: 16px; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f4f7;
+  color: #1b1b1f;
+  line-height: 1.5;
+  /* Fuera de los tests: rem, para que el texto de la página escale. */
+  padding: 1.5rem;
+}
+
+h1 { margin-top: 0; }
+h2 { margin: 2rem 0 .5rem; }
+code { background: #e3e3ea; padding: 0 .25em; border-radius: 3px; }
+
+.note, .toggle {
+  background: #fff;
+  border-left: 4px solid #4a5cf0;
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  max-width: 70ch;
+}
+
+.toggle label { display: block; cursor: pointer; }
+.toggle input { margin-right: .5rem; }
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+
+.column > h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.1rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .1rem .5rem;
+  border-radius: 1rem;
+  color: #fff;
+  vertical-align: middle;
+}
+.badge.scales { background: #1a7f37; }
+.badge.fixed  { background: #b42318; }
+
+/* ============================================================
+   Componente idéntico: tarjeta con título, texto, botón, ícono,
+   y una caja de referencia. Solo cambia la unidad.
+   ============================================================ */
+
+/* ---------- PX ---------- */
+.px .card { width: 100%; padding: 16px; border: 2px solid #b42318; border-radius: 8px; background: #fff; }
+.px .card__title { font-size: 24px; margin: 0 0 8px; }
+.px .card__text { font-size: 16px; margin: 0 0 16px; }
+.px .card__btn { font-size: 16px; padding: 8px 16px; border: 0; border-radius: 6px; background: #b42318; color: #fff; }
+.px .card__icon { display: inline-block; width: 32px; height: 32px; margin-top: 16px; background: #b42318; border-radius: 50%; }
+.px .card__box { margin-top: 16px; height: 48px; background: repeating-linear-gradient(90deg, #f3c1bd 0 16px, #fff 16px 32px); }
+
+/* ---------- EM ---------- */
+.em .card { font-size: 1em; width: 100%; padding: 1em; border: 2px solid #1a7f37; border-radius: .5em; background: #fff; }
+.em .card__title { font-size: 1.5em; margin: 0 0 .333em; }
+.em .card__text { font-size: 1em; margin: 0 0 1em; }
+.em .card__btn { font-size: 1em; padding: .5em 1em; border: 0; border-radius: .375em; background: #1a7f37; color: #fff; }
+.em .card__icon { display: inline-block; width: 2em; height: 2em; margin-top: 1em; background: #1a7f37; border-radius: 50%; }
+.em .card__box { margin-top: 1em; height: 3em; background: repeating-linear-gradient(90deg, #b9e3c3 0 1em, #fff 1em 2em); }
+
+/* ---------- REM ---------- */
+.rem .card { width: 100%; padding: 1rem; border: 2px solid #4a5cf0; border-radius: .5rem; background: #fff; }
+.rem .card__title { font-size: 1.5rem; margin: 0 0 .5rem; }
+.rem .card__text { font-size: 1rem; margin: 0 0 1rem; }
+.rem .card__btn { font-size: 1rem; padding: .5rem 1rem; border: 0; border-radius: .375rem; background: #4a5cf0; color: #fff; }
+.rem .card__icon { display: inline-block; width: 2rem; height: 2rem; margin-top: 1rem; background: #4a5cf0; border-radius: 50%; }
+.rem .card__box { margin-top: 1rem; height: 3rem; background: repeating-linear-gradient(90deg, #c5ccfb 0 1rem, #fff 1rem 2rem); }
+
+/* ============================================================
+   Test 2: anidación. em se compone, rem no, px no.
+   ============================================================ */
+.nest { margin: 0; padding: 0 0 0 1em; list-style: none; border-left: 2px solid #999; }
+.nest-px li  { font-size: 16px; }
+.nest-em li  { font-size: 1.2em; }   /* cada nivel multiplica x1.2 */
+.nest-rem li { font-size: 1.2rem; }  /* siempre 1.2 x raíz */
+
+/* ============================================================
+   Test 3: media queries. px ignora la fuente del usuario, em no.
+   La caja cambia de color al cruzar 40 unidades de ancho.
+   ============================================================ */
+.mq { padding: 1rem; color: #fff; font-weight: 600; max-width: 100%; }
+.mq-px  { background: #b42318; }
+.mq-em  { background: #1a7f37; }
+.mq-rem { background: #4a5cf0; }
+
+.mq-px::after  { content: " → ancho < 640px"; }
+.mq-em::after  { content: " → ancho < 40em"; }
+.mq-rem::after { content: " → ancho < 40rem"; }
+
+@media (min-width: 640px)  { .mq-px  { background: #000; } .mq-px::after  { content: " → ancho ≥ 640px (negro)"; } }
+@media (min-width: 40em)   { .mq-em  { background: #000; } .mq-em::after  { content: " → ancho ≥ 40em (negro)"; } }
+@media (min-width: 40rem)  { .mq-rem { background: #000; } .mq-rem::after { content: " → ancho ≥ 40rem (negro)"; } }
+
+/* Medidor del tamaño raíz: 1rem de ancho, línea de 10rem como regla. */
+.ruler { height: .75rem; background: #4a5cf0; width: 10rem; margin: .5rem 0; }
+.ruler-px { height: 12px; background: #b42318; width: 160px; margin: .5rem 0; }
+
+table { border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #ccc; padding: .5rem .75rem; text-align: left; }
