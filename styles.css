@@ -1,7 +1,7 @@
-/* Root: 100% respeta el tamaño de fuente que el usuario define en el navegador/a11y. */
+/* Root: 100% respects the font size the user defines in the browser/a11y settings. */
 html { font-size: 100%; }
 
-/* Toggle sin JS: forzar html a 16px para ver cómo rompe rem. */
+/* JS-free toggle: force html to 16px to show how it breaks rem. */
 html:has(#root-fixed:checked) { font-size: 16px; }
 
 * { box-sizing: border-box; }
@@ -12,7 +12,7 @@ body {
   background: #f4f4f7;
   color: #1b1b1f;
   line-height: 1.5;
-  /* Fuera de los tests: rem, para que el texto de la página escale. */
+  /* Outside the tests: rem keeps the page text scalable. */
   padding: 1.5rem;
 }
 
@@ -55,8 +55,8 @@ code { background: #e3e3ea; padding: 0 .25em; border-radius: 3px; }
 .badge.fixed  { background: #b42318; }
 
 /* ============================================================
-   Componente idéntico: tarjeta con título, texto, botón, ícono,
-   y una caja de referencia. Solo cambia la unidad.
+   Identical component: card with title, text, button, icon,
+   and reference box. Only the unit changes.
    ============================================================ */
 
 /* ---------- PX ---------- */
@@ -84,31 +84,31 @@ code { background: #e3e3ea; padding: 0 .25em; border-radius: 3px; }
 .rem .card__box { margin-top: 1rem; height: 3rem; background: repeating-linear-gradient(90deg, #c5ccfb 0 1rem, #fff 1rem 2rem); }
 
 /* ============================================================
-   Test 2: anidación. em se compone, rem no, px no.
+   Test 2: nesting. em compounds; rem and px do not.
    ============================================================ */
 .nest { margin: 0; padding: 0 0 0 1em; list-style: none; border-left: 2px solid #999; }
 .nest-px li  { font-size: 16px; }
-.nest-em li  { font-size: 1.2em; }   /* cada nivel multiplica x1.2 */
-.nest-rem li { font-size: 1.2rem; }  /* siempre 1.2 x raíz */
+.nest-em li  { font-size: 1.2em; }   /* each level multiplies by 1.2 */
+.nest-rem li { font-size: 1.2rem; }  /* always 1.2 x the root */
 
 /* ============================================================
-   Test 3: media queries. px ignora la fuente del usuario, em no.
-   La caja cambia de color al cruzar 40 unidades de ancho.
+   Test 3: media queries. px ignores the user's font size; em does not.
+   The box changes color when crossing 40 width units.
    ============================================================ */
 .mq { padding: 1rem; color: #fff; font-weight: 600; max-width: 100%; }
 .mq-px  { background: #b42318; }
 .mq-em  { background: #1a7f37; }
 .mq-rem { background: #4a5cf0; }
 
-.mq-px::after  { content: " → ancho < 640px"; }
-.mq-em::after  { content: " → ancho < 40em"; }
-.mq-rem::after { content: " → ancho < 40rem"; }
+.mq-px::after  { content: " → width < 640px"; }
+.mq-em::after  { content: " → width < 40em"; }
+.mq-rem::after { content: " → width < 40rem"; }
 
-@media (min-width: 640px)  { .mq-px  { background: #000; } .mq-px::after  { content: " → ancho ≥ 640px (negro)"; } }
-@media (min-width: 40em)   { .mq-em  { background: #000; } .mq-em::after  { content: " → ancho ≥ 40em (negro)"; } }
-@media (min-width: 40rem)  { .mq-rem { background: #000; } .mq-rem::after { content: " → ancho ≥ 40rem (negro)"; } }
+@media (min-width: 640px)  { .mq-px  { background: #000; } .mq-px::after  { content: " → width ≥ 640px (black)"; } }
+@media (min-width: 40em)   { .mq-em  { background: #000; } .mq-em::after  { content: " → width ≥ 40em (black)"; } }
+@media (min-width: 40rem)  { .mq-rem { background: #000; } .mq-rem::after { content: " → width ≥ 40rem (black)"; } }
 
-/* Medidor del tamaño raíz: 1rem de ancho, línea de 10rem como regla. */
+/* Root size meter: 1rem wide marker and 10rem ruler line. */
 .ruler { height: .75rem; background: #4a5cf0; width: 10rem; margin: .5rem 0; }
 .ruler-px { height: 12px; background: #b42318; width: 160px; margin: .5rem 0; }
 

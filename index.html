@@ -1,105 +1,105 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>px vs em vs rem · accesibilidad</title>
+  <title>px vs em vs rem · accessibility</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <h1>px vs em vs rem</h1>
     <div class="note">
-      <strong>Cómo probar:</strong> cambia el tamaño de fuente del navegador
-      (Chrome: <em>Configuración → Apariencia → Tamaño de fuente</em>; Firefox:
-      <em>Ajustes → Fuentes y colores</em>; o el tamaño de texto del sistema/a11y)
-      y recarga. Los tres componentes son idénticos; solo cambia la unidad.
-      Zoom del navegador (Ctrl +) escala todo, incluido px: no es lo mismo.
+      <strong>How to test:</strong> change your browser's font size
+      (Chrome: <em>Settings → Appearance → Font size</em>; Firefox:
+      <em>Settings → Fonts and Colors</em>; or your system/a11y text size)
+      and reload. The three components are identical; only the unit changes.
+      Browser zoom (Ctrl +) scales everything, including px: it is not the same.
     </div>
     <div class="toggle">
       <label>
         <input type="checkbox" id="root-fixed">
-        <strong>Prueba extra:</strong> forzar <code>html { font-size: 16px }</code>.
-        Con esto activo, rem deja de respetar la fuente del usuario.
+        <strong>Extra test:</strong> force <code>html { font-size: 16px }</code>.
+        With this enabled, rem stops respecting the user's font size.
       </label>
     </div>
   </header>
 
   <main>
-    <h2>Test 1 · Componente idéntico</h2>
+    <h2>Test 1 · Identical component</h2>
     <div class="grid">
       <section class="column px">
-        <h3>px <span class="badge fixed">no escala</span></h3>
+        <h3>px <span class="badge fixed">does not scale</span></h3>
         <article class="card">
-          <h4 class="card__title">Título</h4>
-          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
-          <button class="card__btn" type="button">Acción</button><br>
+          <h4 class="card__title">Title</h4>
+          <p class="card__text">Example text for comparing size and spacing.</p>
+          <button class="card__btn" type="button">Action</button><br>
           <span class="card__icon"></span>
           <div class="card__box"></div>
         </article>
       </section>
 
       <section class="column em">
-        <h3>em <span class="badge scales">escala</span></h3>
+        <h3>em <span class="badge scales">scales</span></h3>
         <article class="card">
-          <h4 class="card__title">Título</h4>
-          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
-          <button class="card__btn" type="button">Acción</button><br>
+          <h4 class="card__title">Title</h4>
+          <p class="card__text">Example text for comparing size and spacing.</p>
+          <button class="card__btn" type="button">Action</button><br>
           <span class="card__icon"></span>
           <div class="card__box"></div>
         </article>
       </section>
 
       <section class="column rem">
-        <h3>rem <span class="badge scales">escala</span></h3>
+        <h3>rem <span class="badge scales">scales</span></h3>
         <article class="card">
-          <h4 class="card__title">Título</h4>
-          <p class="card__text">Texto de ejemplo para comparar el tamaño y el espaciado.</p>
-          <button class="card__btn" type="button">Acción</button><br>
+          <h4 class="card__title">Title</h4>
+          <p class="card__text">Example text for comparing size and spacing.</p>
+          <button class="card__btn" type="button">Action</button><br>
           <span class="card__icon"></span>
           <div class="card__box"></div>
         </article>
       </section>
     </div>
 
-    <h2>Test 2 · Anidación (em se compone)</h2>
-    <p class="note">Misma lista de 4 niveles. En <code>em</code> cada nivel multiplica por 1.2;
-      en <code>rem</code> y <code>px</code> todos los niveles miden lo mismo.</p>
+    <h2>Test 2 · Nesting (em compounds)</h2>
+    <p class="note">The same 4-level list. With <code>em</code>, each level is multiplied by 1.2;
+      with <code>rem</code> and <code>px</code>, every level has the same size.</p>
     <div class="grid">
       <section class="column">
         <h3>px</h3>
-        <ul class="nest nest-px"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+        <ul class="nest nest-px"><li>Level 1<ul class="nest"><li>Level 2<ul class="nest"><li>Level 3<ul class="nest"><li>Level 4</li></ul></li></ul></li></ul></li></ul>
       </section>
       <section class="column">
         <h3>em</h3>
-        <ul class="nest nest-em"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+        <ul class="nest nest-em"><li>Level 1<ul class="nest"><li>Level 2<ul class="nest"><li>Level 3<ul class="nest"><li>Level 4</li></ul></li></ul></li></ul></li></ul>
       </section>
       <section class="column">
         <h3>rem</h3>
-        <ul class="nest nest-rem"><li>Nivel 1<ul class="nest"><li>Nivel 2<ul class="nest"><li>Nivel 3<ul class="nest"><li>Nivel 4</li></ul></li></ul></li></ul></li></ul>
+        <ul class="nest nest-rem"><li>Level 1<ul class="nest"><li>Level 2<ul class="nest"><li>Level 3<ul class="nest"><li>Level 4</li></ul></li></ul></li></ul></li></ul>
       </section>
     </div>
 
     <h2>Test 3 · Media queries</h2>
-    <p class="note">Con fuente mayor, <code>em</code> y <code>rem</code> en media queries cruzan el
-      breakpoint en viewports más anchos (el layout se adapta al texto grande); <code>px</code> no.
-      Ajusta el ancho de la ventana para ver cuándo cada caja se vuelve negra.</p>
+    <p class="note">With a larger font size, <code>em</code> and <code>rem</code> in media queries cross the
+      breakpoint at wider viewports (the layout adapts to larger text); <code>px</code> does not.
+      Resize the window to see when each box turns black.</p>
     <div class="mq mq-px">px</div><br>
     <div class="mq mq-em">em</div><br>
     <div class="mq mq-rem">rem</div>
 
-    <h2>Test 4 · Reglas de medida</h2>
-    <p class="note">Ambas barras miden 160px / 10rem con fuente por defecto (16px).</p>
+    <h2>Test 4 · Measurement rulers</h2>
+    <p class="note">Both bars measure 160px / 10rem with the default font size (16px).</p>
     <div class="ruler-px"></div>
     <div class="ruler"></div>
 
-    <h2>Qué debería pasar</h2>
+    <h2>What should happen</h2>
     <table>
-      <thead><tr><th>Unidad</th><th>Fuente del usuario 16→24px</th><th>Notas</th></tr></thead>
+      <thead><tr><th>Unit</th><th>User font size 16→24px</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td>px</td><td>No cambia</td><td>Ignora la preferencia de a11y (solo cambia con zoom).</td></tr>
-        <tr><td>em</td><td>Escala</td><td>Relativo al padre: se compone al anidar.</td></tr>
-        <tr><td>rem</td><td>Escala</td><td>Relativo a <code>html</code>: predecible. Si <code>html</code> usa px, deja de escalar.</td></tr>
+        <tr><td>px</td><td>Does not change</td><td>Ignores the a11y preference (changes only with zoom).</td></tr>
+        <tr><td>em</td><td>Scales</td><td>Relative to the parent: it compounds when nested.</td></tr>
+        <tr><td>rem</td><td>Scales</td><td>Relative to <code>html</code>: predictable. If <code>html</code> uses px, it stops scaling.</td></tr>
       </tbody>
     </table>
   </main>

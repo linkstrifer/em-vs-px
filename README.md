@@ -1,2 +1,3 @@
 # em-vs-px
-Site to test how px, em and rem behave 
+
+Site for testing how px, em, and rem behave.
